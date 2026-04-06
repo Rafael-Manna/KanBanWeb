@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Meu Kanban</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 20px; background-color: #f4f4f9; }
+        .container { display: flex; gap: 20px; margin-top: 20px; }
+        .coluna { background: #ebedf0; border-radius: 5px; width: 300px; padding: 10px; min-height: 400px; }
+        .item-tarefa { 
+            background: white; margin: 10px 0; padding: 10px; 
+            border-radius: 3px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            list-style: none; display: flex; justify-content: space-between; align-items: center;
+        }
+        button { cursor: pointer; border: none; background: none; font-size: 1.1rem; }
+        .input-area { margin-bottom: 20px; }
+        input { padding: 8px; width: 250px; border: 1px solid #ddd; border-radius: 4px; }
+        .btn-add { background: #28a745; color: white; padding: 8px 15px; border-radius: 4px; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+<h2>📋 Meu Kanban</h2>
+
+<div class="input-area">
+    <input type="text" id="item" placeholder="O que precisa ser feito?">
+    <select name="prioridade" id="idprioridade">
+        <option value="baixa">Baixa</option>
+        <option value="media">Média</option>
+        <option value="alta">Alta</option>
+    </select>
+    <button class="btn-add" onclick="adicionarItem()">Adicionar</button>
+</div>
+
+<div class="container">
+    <div class="coluna">
+        <h3>To-do (<span id="qtd-To-do">0</span>)</h3>
+        <ul id="To-do"></ul>
+    </div>
+
+    <div class="coluna">
+        <h3>Doing (<span id="qtd-Doing">0</span>)</h3>
+        <ul id="Doing"></ul>
+    </div>
+
+    <div class="coluna">
+        <h3>Done (<span id="qtd-Done">0</span>)</h3>
+        <ul id="Done"></ul>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
